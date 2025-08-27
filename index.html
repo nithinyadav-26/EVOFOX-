@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Compliance & Access Card Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+            color: #a3a3a3;
+        }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .form-input {
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #F9FAFB;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.4);
+        }
+        .btn-primary {
+            background-color: #8b5cf6;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #7c3aed;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+        .btn-primary:disabled {
+            background-color: #3f3f46;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .access-card {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .access-card:hover {
+            transform: scale(1.03) rotateZ(-1deg);
+        }
+        .holographic-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        details {
+            transition: all 0.3s ease;
+        }
+        details:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .animated-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animated-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="min-h-screen p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-10 animated-section">
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-wider">Room Compliance & Access Portal</h1>
+            <p class="text-gray-400 mt-2 text-xs">The EvoFox Private Study & Research Division</p>
+        </header>
+
+        <main class="max-w-2xl mx-auto space-y-10">
+            
+            <section id="compliance-rules" class="glass-card rounded-2xl p-4 sm:p-5 space-y-4 animated-section">
+                <div class="text-center">
+                    <h2 class="text-lg font-bold text-white">CODE OF CONDUCT & OPERATING POLICY</h2>
+                    <p class="text-[10px] text-gray-400">DOCUMENT ID: NY-ROOM-POL-001</p>
+                </div>
+                
+                <div class="bg-yellow-500/10 border border-yellow-500/30 text-yellow-300 p-3 rounded-lg text-center text-xs">
+                    <p>⚠️ Please read the following information carefully for a smooth onboarding process. ⚠️</p>
+                </div>
+
+                <div class="space-y-2 text-gray-400 text-xs">
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">1.0 PREAMBLE & GOVERNING PRINCIPLE</summary>
+                        <p class="mt-2 text-[11px] leading-relaxed">This document outlines the non-negotiable terms of conduct and access for the private study and research division, hereafter referred to as "The Room." The primary mission of this facility is to support advanced studies in BCA Data Science and Cybersecurity. All regulations are designed to foster an environment of intense focus, security, and productivity. Compliance is mandatory for all personnel, associates, and visitors. The guiding principle is: "Enter with Purpose, Respect the Sanctum."</p>
+                    </details>
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">2.0 ACCESS & ENTRY PROTOCOL</summary>
+                        <div class="mt-2 space-y-2 text-[11px] leading-relaxed">
+                            <p><strong>2.1 Access Control:</strong> Access to The Room is strictly prohibited unless an explicit, prior invitation has been issued by the Head, Nithin Yadav. Unsolicited entry is considered a serious breach of protocol.</p>
+                            <p><strong>2.2 Purpose of Entry:</strong> All entry must be purpose-driven and directly related to academic collaboration, essential communication, or pre-approved activities. Loitering, casual visits, or "timepass" are strictly forbidden.</p>
+                            <p><strong>2.3 Door Policy:</strong> The door to The Room must remain closed at all times. Any individual granted entry is responsible for ensuring the door is securely closed immediately upon entering and exiting. Failure to do so will result in a review of access privileges.</p>
+                        </div>
+                    </details>
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">3.0 ASSET & EQUIPMENT SECURITY</summary>
+                        <div class="mt-2 space-y-2 text-[11px] leading-relaxed">
+                            <p><strong>3.1 Zero-Contact Mandate:</strong> All assets, equipment, and intellectual property within The Room are the exclusive property of Nithin Yadav. The following items are subject to a strict "Do Not Touch" policy without direct, case-by-case permission from the CEO:</p>
+                            <ul class="list-disc list-inside pl-4 space-y-1">
+                                <li>Electronic Devices: Laptop, Mouse, Keyboard, Tablet, Phone.</li>
+                                <li>Audio Equipment: Headphones, Earphones, Buds, wired earphones.</li>
+                                <li>Creative/Academic Tools: Guitar, Pens, Whiteboard, Markers, and all other stationary tools.</li>
+                                <li>Infrastructure: Windows and associated fixtures.</li>
+                            </ul>
+                            <p><strong>3.2 Intellectual Property:</strong> The whiteboard is a tool for strategic thought and planning. No markings, erasures, or alterations of any kind are permitted by anyone other than the CEO.</p>
+                        </div>
+                    </details>
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">4.0 CONSUMABLES POLICY</summary>
+                        <div class="mt-2 text-[11px] leading-relaxed">
+                            <p><strong>4.1 Prohibited Zones:</strong> To protect critical assets and maintain a sterile work environment, all food and beverages are strictly prohibited in the following zones:</p>
+                            <ul class="list-disc list-inside pl-4 space-y-1">
+                                <li>Near any electronic equipment, including the primary study desk.</li>
+                                <li>On the bed.</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">5.0 INFORMATION & NETWORK SECURITY</summary>
+                        <div class="mt-2 space-y-2 text-[11px] leading-relaxed">
+                            <p><strong>5.1 Wi-Fi Access Control:</strong> The private network is a secured asset. The Wi-Fi password, if shared by the CEO, is authorized for a single, specific device only. Disseminating, sharing, or leaking this password to any other person or for use on any other device is a severe breach of security protocol. Such a breach will result in immediate sanctions, and the offending device will be permanently banned from the network.</p>
+                            <p><strong>5.2 Data Confidentiality:</strong> All data, whether physical (e.g., sticky notes, wall notes, printouts) or digital (e.g., files on the network server), is considered confidential. The unauthorized sharing, copying, or transmission of this data is strictly prohibited unless for explicit, pre-approved educational purposes. All data must be kept safe and secured; any action leading to a data breach or leak will be treated as a severe violation.</p>
+                        </div>
+                    </details>
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">6.0 ENVIRONMENTAL & ACOUSTIC REGULATIONS</summary>
+                         <div class="mt-2 space-y-2 text-[11px] leading-relaxed">
+                            <p><strong>6.1 Code of Silence:</strong> Silence is the default and preferred acoustic state of The Room. All conversations should be kept to a minimum and conducted at a low volume.</p>
+                            <p><strong>6.2 Permissible Audio:</strong> White noise is permissible for focus enhancement. All other forms of noise are prohibited unless expressly authorized by the CEO.</p>
+                            <p><strong>6.3 External Communications:</strong> Shouting or calling for the CEO from outside the room is forbidden. Communication should be conducted via silent, non-intrusive methods (e.g., text message) unless in the case of a verifiable emergency.</p>
+                         </div>
+                    </details>
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">7.0 NON-COMPLIANCE & ENFORCEMENT</summary>
+                        <div class="mt-2 space-y-2 text-[11px] leading-relaxed">
+                            <p><strong>7.1 Incident Reporting Protocol:</strong> Any breach of this Code of Conduct, whether accidental or intentional, must be reported to the CEO immediately. An official review of the incident will be conducted to determine the appropriate response.</p>
+                            <p><strong>7.2 Breach of Protocol:</strong> Violation of any article within this policy will be considered a serious breach of compliance.</p>
+                            <p><strong>7.3 Sanctions:</strong> Violations including, but not limited to, unauthorized entry or a breach of security protocols will be met with the most severe sanction: immediate and permanent revocation of all future access privileges. Disciplinary action for any other violation will be at the sole discretion of the CEO.</p>
+                        </div>
+                    </details>
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">8.0 GOVERNING CLAUSES</summary>
+                        <div class="mt-2 space-y-2 text-[11px] leading-relaxed">
+                            <p><strong>8.1 Policy Amendment:</strong> The CEO reserves the right to amend, modify, or revoke any part of this policy at any time, without prior notice. The most current version of this document is considered the active policy.</p>
+                            <p><strong>8.2 No Expectation of Privacy:</strong> All individuals granted access to The Room acknowledge that this is a private research facility and, as such, there is no expectation of privacy within these premises.</p>
+                            <p><strong>8.3 Liability:</strong> All persons entering The Room do so at their own risk and are liable for any damage they may cause to assets or property. The CEO is indemnified against any personal liability arising from a visitor's actions.</p>
+                        </div>
+                    </details>
+                    <details class="bg-black/20 p-3 rounded-lg cursor-pointer">
+                        <summary class="font-semibold text-white text-sm">9.0 ACKNOWLEDGEMENT & ADMITTANCE</summary>
+                        <div class="mt-2 space-y-2 text-[11px] leading-relaxed">
+                            <p><strong>9.1 Implied Agreement:</strong> Seeking entry into The Room constitutes a binding agreement to adhere to all policies outlined herein.</p>
+                            <p><strong>9.2 Admittance Protocol:</strong> To gain entry, knock and state, "I agree to the conditions," before entering, then wait for the acknowledgment.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="bg-red-500/10 border border-red-500/30 text-red-300 p-3 rounded-lg text-center font-bold text-xs">
+                    <p>“Violation of this code of conduct will be considered grounds for the permanent revocation of access privileges.”</p>
+                </div>
+            </section>
+
+            <section id="access-card-generator" class="space-y-8 animated-section">
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <h2 class="text-lg font-bold text-white text-center mb-1">⪗ EvoAccess Onboarding</h2>
+                    <p class="text-center text-gray-400 mb-6 text-xs">Enter your details to generate your official access card.</p>
+                    
+                    <form id="cardForm" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-xs font-medium text-gray-300 mb-1">Full Name</label>
+                            <input type="text" id="name" required class="form-input w-full rounded-md p-2 text-sm">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-xs font-medium text-gray-300 mb-1">Phone Number</label>
+                            <input type="text" id="phone" required class="form-input w-full rounded-md p-2 text-sm">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-medium text-gray-300 mb-1">Email Address</label>
+                            <input type="email" id="email" required class="form-input w-full rounded-md p-2 text-sm">
+                        </div>
+                        <div>
+                            <label for="photo" class="block text-xs font-medium text-gray-300 mb-1">Upload Photo</label>
+                            <input type="file" id="photo" accept="image/*" required class="form-input w-full text-xs">
+                        </div>
+                        <div>
+                            <label for="bgImage" class="block text-xs font-medium text-gray-300 mb-1">Upload Card Background (Optional)</label>
+                            <input type="file" id="bgImage" accept="image/*" class="form-input w-full text-xs">
+                        </div>
+                        <div class="pt-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="agree" class="h-4 w-4 rounded bg-gray-700 border-gray-600 text-violet-500 focus:ring-violet-500">
+                                <span class="ml-2 text-xs text-gray-300">I have read and agree to the compliance and rules.</span>
+                            </label>
+                        </div>
+                        <button type="submit" id="submitBtn" disabled class="btn-primary w-full font-bold py-2.5 rounded-md text-sm">
+                            Issue Access Card
+                        </button>
+                    </form>
+                </div>
+
+                <div id="accessCard" class="access-card w-full max-w-md mx-auto h-56 rounded-2xl bg-cover bg-center text-white p-4 relative overflow-hidden hidden flex-col justify-between">
+                    <div class="absolute inset-0 bg-black/60"></div>
+                    <div class="holographic-overlay"></div>
+                    
+                    <header class="relative z-10 flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold text-base tracking-wide">⪗ EVOACCESS</h3>
+                            <p class="text-[9px] opacity-80">STUDY & RESEARCH DIVISION</p>
+                        </div>
+                        <div class="w-7 h-7 bg-white/10 rounded-full border border-white/20"></div>
+                    </header>
+
+                    <main class="relative z-10 flex items-center gap-3">
+                        <img id="cardPhoto" src="" class="w-14 h-14 rounded-full object-cover border-2 border-white/50">
+                        <div>
+                            <h4 id="cardName" class="font-bold text-sm"></h4>
+                            <p id="cardId" class="text-[11px] font-mono opacity-80"></p>
+                            <p id="cardEmail" class="text-[9px] opacity-70"></p>
+                        </div>
+                    </main>
+
+                    <footer class="relative z-10 flex justify-between items-end text-[9px]">
+                        <p id="expiry" class="font-semibold"></p>
+                        <p class="opacity-70">Authorised by: Nithin Yadav (Head)</p>
+                    </footer>
+                </div>
+                <button id="downloadBtn" class="hidden btn-primary w-full max-w-md mx-auto font-bold py-2.5 rounded-md bg-green-600 hover:bg-green-700 text-sm">
+                    Download Access Card
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const form = document.getElementById("cardForm");
+        const accessCard = document.getElementById("accessCard");
+        const submitBtn = document.getElementById("submitBtn");
+        const agreeBox = document.getElementById("agree");
+        const downloadBtn = document.getElementById("downloadBtn");
+
+        agreeBox.addEventListener("change", () => {
+            submitBtn.disabled = !agreeBox.checked;
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const phone = document.getElementById("phone").value;
+            const email = document.getElementById("email").value;
+            const photo = document.getElementById("photo").files[0];
+            const bgImage = document.getElementById("bgImage").files[0];
+
+            const uniqueId = "NY-ACCESS-" + Date.now().toString().slice(-6);
+
+            document.getElementById("cardName").innerText = name;
+            document.getElementById("cardId").innerText = uniqueId;
+            document.getElementById("cardEmail").innerText = email;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                document.getElementById("cardPhoto").src = reader.result;
+            };
+            reader.readAsDataURL(photo);
+
+            if (bgImage) {
+                const bgReader = new FileReader();
+                bgReader.onload = () => {
+                    accessCard.style.backgroundImage = `url(${bgReader.result})`;
+                };
+                bgReader.readAsDataURL(bgImage);
+            } else {
+                accessCard.style.backgroundImage = "url('https://source.unsplash.com/600x400/?abstract,dark')";
+            }
+
+            const year = new Date().getFullYear();
+            document.getElementById("expiry").innerText = "VALID UNTIL: 31 DEC " + year;
+
+            accessCard.classList.remove('hidden');
+            accessCard.classList.add('flex');
+            downloadBtn.style.display = "block";
+        });
+
+        downloadBtn.addEventListener("click", () => {
+            html2canvas(accessCard, { 
+                backgroundColor: null,
+                useCORS: true 
+            }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "EvoAccess-Card.png";
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.animated-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
